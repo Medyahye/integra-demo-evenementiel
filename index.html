@@ -49,6 +49,15 @@ footer{text-align:center;color:var(--t2);font-size:12px;padding:16px}
 
 .totals{margin-top:12px;border-top:1px solid var(--l);padding-top:8px;max-width:360px;margin-inline-start:auto}
 .totals div{display:flex;justify-content:space-between;gap:16px;padding:4px 0}.totals .gt{font-weight:500;font-size:16px;color:var(--b)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px}.grid2 .card{margin-bottom:0}
+.c-todo{background:#f1f3f4;color:var(--t2)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.meta{display:flex;justify-content:space-between;gap:8px;color:var(--t2);font-size:13px;margin:6px 0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}
+.days div{text-align:center;border-radius:6px;padding:4px 0;background:var(--gl);color:var(--g);font-size:12px}
+.days div b{display:block;font-size:15px}.days div.bad{background:var(--rl);color:var(--r)}
+.rline{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--l);font-size:13px}
+.rline.bad{color:var(--r)}
 .msg{background:var(--rl);color:var(--r);border-radius:6px;padding:6px 12px;margin-bottom:10px;font-size:13px}
 @media(max-width:600px){header{padding:8px 12px}main{padding:0 8px}
  .card:not(.sc){overflow-x:visible}
@@ -83,7 +92,17 @@ const I18N={
   supplier:"المورد",due:"الاستحقاق",status:"الحالة",pay:"تسجيل الدفع",all:"الكل",paid:"مدفوعة",pending:"بانتظار الدفع",overdue:"متأخرة",
   k_out:"المستحق",k_over:"المتأخر",k_paid:"المدفوع",
   rev:"الإيرادات",scost:"تكلفة الموردين",tcost:"تكلفة الفريق",profit:"الربح",margin:"الهامش",k_rev:"إجمالي الإيرادات",k_profit:"إجمالي الربح",k_margin:"متوسط الهامش",
-  guests:"ضيف",badQty:"الكمية غير صالحة: أدخل عدداً صحيحاً من 1 إلى 100000.",exVat:"المبالغ بدون ضريبة القيمة المضافة.",reg:"سجل الموردين",cat:"التصنيف",docs:"المستندات",invoiced:"المفوتر",k_docs:"موردون بمستندات ناقصة",d_cr:"السجل التجاري",d_tax:"التسجيل الضريبي",d_ins:"التأمين",ok:"ساري",soon:"ينتهي قريباً",miss:"ناقص",hintReg:"اضغط على مستند ناقص لتسجيل استلامه.",cats:{cater:"ضيافة",av:"صوتيات وشاشات LED",stand:"مسارح ومعارض",venue:"قاعات",trans:"نقل",print:"مطبوعات",light:"إضاءة"},roles:{coord:"منسق",tech:"فني",host:"مضيف",sec:"أمن",drv:"سائق"}},
+  guests:"ضيف",badRes:"كمية غير صالحة: أدخل عدداً صحيحاً من 1 إلى 1000.",t_stands:"تصنيع الأجنحة",t_equip:"المعدات",t_reg:"تسجيل الزوار",
+  steps:{design:"التصميم",approval:"اعتماد العميل",factory:"التصنيع في المصنع",install:"التركيب",teardown:"الفك"},
+  owner:"المسؤول",dueDate:"الموعد",progress:"التقدم",doneS:"تم",nowS:"جارٍ",nextS:"قادم",completeStep:"إنهاء الخطوة",undo:"تراجع",allDone:"اكتملت جميع الخطوات",
+  lateN:n=>`متأخر ${n} ${n===1?"يوم":"أيام"}`,k_stands:"الأجنحة",k_late:"متأخرة",k_prog:"متوسط التقدم",
+  total:"الإجمالي",avail:"المتاح",reserved:"محجوز",reserve:"حجز",release:"إلغاء الحجز",conflict:"تعارض: حجز زائد",k_conf:"أيام بها تعارض",noConf:"لا تعارض",
+  qtyL:"الكمية",
+  registered:"المسجلون",present:"الحاضرون",rateL:"نسبة الحضور",search:"ابحث بالاسم…",catL:"الفئة",badge:"الشارة",checkin:"تسجيل الحضور",presentChip:"حاضر",
+  cats2:{vip:"كبار الشخصيات",press:"إعلام",exhibitor:"عارض",visitor:"زائر"},badges:{none:"—",gen:"تم الإنشاء",prt:"تمت الطباعة"},
+  genB:"إنشاء الشارة",prtB:"طباعة",fullName:"الاسم الكامل",regB:"تسجيل",more:n=>`و${n} آخرون — دقّق البحث`,badName:"أدخل اسماً (حتى 60 حرفاً).",noRes:"لا نتائج",
+  eqn:{led:"شاشات LED",sound:"أنظمة الصوت",light:"وحدات الإضاءة"},
+badQty:"الكمية غير صالحة: أدخل عدداً صحيحاً من 1 إلى 100000.",exVat:"المبالغ بدون ضريبة القيمة المضافة.",reg:"سجل الموردين",cat:"التصنيف",docs:"المستندات",invoiced:"المفوتر",k_docs:"موردون بمستندات ناقصة",d_cr:"السجل التجاري",d_tax:"التسجيل الضريبي",d_ins:"التأمين",ok:"ساري",soon:"ينتهي قريباً",miss:"ناقص",hintReg:"اضغط على مستند ناقص لتسجيل استلامه.",cats:{cater:"ضيافة",av:"صوتيات وشاشات LED",stand:"مسارح ومعارض",venue:"قاعات",trans:"نقل",print:"مطبوعات",light:"إضاءة"},roles:{coord:"منسق",tech:"فني",host:"مضيف",sec:"أمن",drv:"سائق"}},
  en:{title:"Event Management",co:"Najd Demo Events Co. (fictitious company)",fict:"Fictitious demo data",lang:"العربية",cur:"SAR",
   foot:"Demo model by Integra Solutions · all names and figures are fictitious",
   t_quotes:"Quotes",t_plan:"Team schedule",t_sup:"Suppliers & payments",t_profit:"Event profitability",
@@ -93,7 +112,17 @@ const I18N={
   supplier:"Supplier",due:"Due",status:"Status",pay:"Mark paid",all:"All",paid:"Paid",pending:"Pending",overdue:"Overdue",
   k_out:"Outstanding",k_over:"Overdue",k_paid:"Paid",
   rev:"Revenue",scost:"Supplier costs",tcost:"Staff costs",profit:"Profit",margin:"Margin",k_rev:"Total revenue",k_profit:"Total profit",k_margin:"Average margin",
-  guests:"guests",badQty:"Invalid quantity: enter a whole number from 1 to 100000.",exVat:"Amounts exclude VAT.",reg:"Supplier register",cat:"Category",docs:"Documents",invoiced:"Invoiced",k_docs:"Suppliers with missing documents",d_cr:"Commercial reg.",d_tax:"Tax registration",d_ins:"Insurance",ok:"Valid",soon:"Expiring",miss:"Missing",hintReg:"Click a missing document to mark it received.",cats:{cater:"Catering",av:"Audio & LED screens",stand:"Stages & stands",venue:"Venues",trans:"Transport",print:"Printing",light:"Lighting"},roles:{coord:"Coordinator",tech:"Technician",host:"Host",sec:"Security",drv:"Driver"}}
+  guests:"guests",badRes:"Invalid quantity: enter a whole number from 1 to 1000.",t_stands:"Stand fabrication",t_equip:"Equipment",t_reg:"Visitor registration",
+  steps:{design:"Design",approval:"Client approval",factory:"Factory build",install:"Installation",teardown:"Teardown"},
+  owner:"Owner",dueDate:"Due",progress:"Progress",doneS:"Done",nowS:"In progress",nextS:"Upcoming",completeStep:"Complete step",undo:"Undo",allDone:"All steps complete",
+  lateN:n=>`Late ${n} d`,k_stands:"Stands",k_late:"Late",k_prog:"Average progress",
+  total:"Total",avail:"Available",reserved:"Reserved",reserve:"Reserve",release:"Release",conflict:"Conflict: overbooked",k_conf:"Days with conflict",noConf:"No conflict",
+  qtyL:"Qty",
+  registered:"Registered",present:"Present",rateL:"Attendance rate",search:"Search by name…",catL:"Category",badge:"Badge",checkin:"Check in",presentChip:"Present",
+  cats2:{vip:"VIP",press:"Press",exhibitor:"Exhibitor",visitor:"Visitor"},badges:{none:"—",gen:"Generated",prt:"Printed"},
+  genB:"Generate",prtB:"Print",fullName:"Full name",regB:"Register",more:n=>`and ${n} more — refine search`,badName:"Enter a name (up to 60 characters).",noRes:"No results",
+  eqn:{led:"LED screens",sound:"Sound systems",light:"Lighting rigs"},
+badQty:"Invalid quantity: enter a whole number from 1 to 100000.",exVat:"Amounts exclude VAT.",reg:"Supplier register",cat:"Category",docs:"Documents",invoiced:"Invoiced",k_docs:"Suppliers with missing documents",d_cr:"Commercial reg.",d_tax:"Tax registration",d_ins:"Insurance",ok:"Valid",soon:"Expiring",miss:"Missing",hintReg:"Click a missing document to mark it received.",cats:{cater:"Catering",av:"Audio & LED screens",stand:"Stages & stands",venue:"Venues",trans:"Transport",print:"Printing",light:"Lighting"},roles:{coord:"Coordinator",tech:"Technician",host:"Host",sec:"Security",drv:"Driver"}}
 };
 /* ---- fictitious data ---- */
 const CATALOG={
@@ -128,7 +157,30 @@ const SUPPLIERS={
  s5:{ar:"السريع للنقل",en:"Swift Transport",c:"trans",docs:["soon","ok","miss"]},s6:{ar:"برايت للطباعة",en:"Bright Print",c:"print",docs:["ok","ok","ok"]},
  s7:{ar:"لومن للإضاءة",en:"Lumen Lighting",c:"light",docs:["ok","miss","ok"]}
 };
+const STEPS=["design","approval","factory","install","teardown"];
+const STANDS=[
+ {id:"st1",ar:"جناح القاعة الرئيسية",en:"Main hall stand",ev:"e1",own:3,pl:[-8,-5,-1,1,4]},
+ {id:"st2",ar:"ركن الراعي",en:"Sponsor booth",ev:"e1",own:1,pl:[-6,-2,0,1,4]},
+ {id:"st3",ar:"جناح المعرض (ب)",en:"Exhibition stand B",ev:"e3",own:8,pl:[-12,-9,-4,0,2]},
+ {id:"st4",ar:"جناح المعرض (ج)",en:"Exhibition stand C",ev:"e3",own:3,pl:[-12,-9,-5,-1,2]},
+ {id:"st5",ar:"جناح المهرجان",en:"Festival pavilion",ev:"e4",own:2,pl:[1,3,4,5,7]},
+ {id:"st6",ar:"خلفية المسرح",en:"Stage backdrop",ev:"e2",own:1,pl:[-3,-1,2,3,5]}
+];
+const EQUIP={led:{total:8},sound:{total:6},light:{total:10}};
+const FIRST=[["أحمد","Ahmed"],["سارة","Sara"],["محمد","Mohammed"],["لينا","Lina"],["يوسف","Yousef"],["مها","Maha"],["علي","Ali"],["دانة","Dana"],["ماجد","Majed"],["جود","Joud"],["بدر","Badr"],["أمل","Amal"]];
+const FAM=[["ع","A"],["ق","Q"],["ش","S"],["ح","H"],["م","M"],["ز","Z"],["ن","N"]];
+const makeAtt=()=>{const out=[],cnt={e1:28,e2:18,e3:20,e4:30};let id=1;
+ for(const e of EVENTS)for(let i=0;i<cnt[e.id];i++){const f=FIRST[(i*5+e.from)%FIRST.length],m=FAM[(i*3+e.to)%FAM.length];
+  const cat=i%10===0?"vip":i%7===0?"press":i%5===0?"exhibitor":"visitor";
+  const today=e.id==="e3";out.push({id:id++,ev:e.id,ar:`${f[0]} ${m[0]}.`,en:`${f[1]} ${m[1]}.`,cat,badge:today?(i%4===0?"gen":"prt"):(i%3===0?"gen":i%3===1?"none":"none"),in:today&&i%5<3})}
+ return out};
 const state={
+ stand:{st1:2,st2:1,st3:3,st4:4,st5:0,st6:2},
+ res:[{id:1,k:"led",ev:"e3",q:4,f:0,t:2},{id:2,k:"led",ev:"e1",q:6,f:2,t:3},{id:3,k:"led",ev:"e4",q:5,f:5,t:6},{id:4,k:"led",ev:"e2",q:3,f:4,t:4},
+  {id:5,k:"sound",ev:"e3",q:2,f:0,t:1},{id:6,k:"sound",ev:"e1",q:3,f:2,t:3},{id:7,k:"sound",ev:"e2",q:2,f:4,t:4},{id:8,k:"sound",ev:"e4",q:4,f:5,t:6},
+  {id:9,k:"light",ev:"e1",q:6,f:2,t:3},{id:10,k:"light",ev:"e2",q:4,f:3,t:4},{id:11,k:"light",ev:"e4",q:6,f:5,t:6},{id:12,k:"light",ev:"e3",q:5,f:0,t:1}],
+ rid:100,att:makeAtt(),q:"",
+
  lang:"ar",tab:"quotes",ev:"e1",filter:"all",
  quotes:{
   e1:[["venue",2],["cater",400],["av",2],["stage",1],["sec",20],["host",24],["trans",8]],
@@ -172,7 +224,7 @@ function vQuotes(){
   const used=new Set(rows.map(r=>r[0]));
   const free=Object.keys(CATALOG).filter(k=>!used.has(k));
   return `<div class="card"><div class="bar">${eventSelect()}<span class="chip c-mid">${e.guests} ${T("guests")}</span></div>
-  ${state.msg?`<div class="msg" role="alert">${T("badQty")}</div>`:""}
+  ${state.msg==="badQty"?`<div class="msg" role="alert">${T("badQty")}</div>`:""}
   <table class="stack"><thead><tr><th>${T("item")}</th><th class="n">${T("qty")}</th><th class="n">${T("unit")}</th><th class="n">${T("amount")}</th><th></th></tr></thead><tbody>
   ${rows.map(([k,q],i)=>`<tr><td><b>${esc(nm(CATALOG[k]))}</b></td><td class="n" data-l="${T("qty")}"><input type="number" min="1" step="1" value="${q}" data-act="qty" data-i="${i}"></td>
    <td class="n" data-l="${T("unit")}">${money(CATALOG[k].p)}</td><td class="n" data-l="${T("amount")}">${money(CATALOG[k].p*q)}</td><td><button class="x" title="${T("remove")}" aria-label="${T("remove")}" data-act="del" data-i="${i}">✕</button></td></tr>`).join("")}
@@ -218,7 +270,54 @@ function vProfit(){
    <td><div class="meter ${r.pr<0?"neg":""}"><i style="width:${Math.abs(r.pr)/mx*100}%"></i></div></td>
    <td data-l="${T("margin")}"><span class="chip ${r.m>=20?"c-ok":r.m>=10?"c-mid":"c-bad"}">${pct(r.m)}</span></td></tr>`).join("")}</tbody></table></div>`;
 }
-const TABS=[["quotes","t_quotes",vQuotes],["plan","t_plan",vPlan],["sup","t_sup",vSup],["profit","t_profit",vProfit]];
+const stLate=st=>{const c=state.stand[st.id];return c<5&&st.pl[c]<0?-st.pl[c]:0};
+function vStands(){
+  const L=STANDS.filter(st=>stLate(st)>0).length,avg=STANDS.reduce((a,st)=>a+state.stand[st.id]/5*100,0)/STANDS.length;
+  const cards=STANDS.map(st=>{const c=state.stand[st.id],late=stLate(st),ev=evById(st.ev),owner=STAFF.find(p=>p.id===st.own);
+   const chips=STEPS.map((k,i)=>{const cl=i<c?"c-ok":i===c?(late?"c-bad":"c-mid"):"c-todo";return `<span class="chip ${cl}">${i<c?"✓ ":""}${T("steps")[k]}</span>`}).join("");
+   return `<div class="card"><div class="bar" style="margin-bottom:4px"><b style="flex:1">${esc(nm(st))}</b>${late?`<span class="chip c-bad">${T("lateN")(late)}</span>`:""}</div>
+   <div class="meta"><span><span class="dot" style="background:${ev.color}"></span>${esc(nm(ev))}</span></div>
+   <div class="meter"><i style="width:${c/5*100}%"></i></div><div class="meta"><span>${T("progress")}</span><b>${pct(c/5*100)}</b></div>
+   <div class="steps">${chips}</div>
+   <div class="meta"><span>${T("owner")}: ${esc(nm(owner))}</span><span>${c<5?`${T("dueDate")}: ${dstr(addDays(st.pl[c]))}`:T("allDone")}</span></div>
+   <div class="bar" style="margin:8px 0 0"><button class="btn" data-act="adv" data-s="${st.id}" ${c>=5?"disabled":""}>${c<5?T("completeStep")+" · "+T("steps")[STEPS[c]]:T("allDone")}</button><button class="btn o" data-act="undoS" data-s="${st.id}" ${c<=0?"disabled":""}>${T("undo")}</button></div></div>`}).join("");
+  return `<div class="kpis"><div class="kpi"><span>${T("k_stands")}</span><b data-kpi="stands">${STANDS.length}</b></div><div class="kpi ${L?"r":"g"}"><span>${T("k_late")}</span><b data-kpi="late">${L}</b></div><div class="kpi"><span>${T("k_prog")}</span><b>${pct(avg)}</b></div></div><div class="grid2">${cards}</div>`;
+}
+const covers=(r,d)=>d>=r.f&&d<=r.t;
+const eqAvail=(k,d)=>EQUIP[k].total-state.res.filter(r=>r.k===k&&covers(r,d)).reduce((a,r)=>a+r.q,0);
+function vEquip(){
+  const ks=Object.keys(EQUIP),days=[...Array(7).keys()];
+  const conf=ks.reduce((a,k)=>a+days.filter(d=>eqAvail(k,d)<0).length,0);
+  const cards=ks.map(k=>{const rs=state.res.filter(r=>r.k===k).sort((a,b)=>a.f-b.f);
+   const bad=r=>days.some(d=>covers(r,d)&&eqAvail(k,d)<0);
+   return `<div class="card"><div class="bar" style="margin-bottom:0"><b style="flex:1">${T("eqn")[k]}</b><span class="chip c-mid">${T("total")}: ${EQUIP[k].total}</span></div>
+   <div class="days">${days.map(d=>{const a=eqAvail(k,d);return `<div class="${a<0?"bad":""}">${dstr(addDays(d),{weekday:"short"})}<b dir="ltr" style="unicode-bidi:isolate">${a<0?"−"+(-a):a}</b></div>`}).join("")}</div>
+   <div class="meta"><span>${T("avail")}</span><span>${days.some(d=>eqAvail(k,d)<0)?`<span class="chip c-bad">${T("conflict")}</span>`:`<span class="chip c-ok">${T("noConf")}</span>`}</span></div>
+   ${rs.map(r=>`<div class="rline ${bad(r)?"bad":""}"><span><b>${r.q}</b> · ${esc(nm(evById(r.ev)))}<br><small>${dstr(addDays(r.f))} → ${dstr(addDays(r.t))}${bad(r)?" · "+T("conflict"):""}</small></span><button class="btn o s" data-act="rel" data-id="${r.id}">${T("release")}</button></div>`).join("")}
+   <div class="bar" style="margin:10px 0 0"><select id="rsE_${k}" aria-label="${T("event")}">${EVENTS.map(e=>`<option value="${e.id}">${esc(nm(e))}</option>`).join("")}</select><input type="number" id="rsQ_${k}" min="1" step="1" value="1" aria-label="${T("qtyL")}" style="width:64px"><button class="btn" data-act="res" data-k="${k}">${T("reserve")}</button></div></div>`}).join("");
+  return `<div class="kpis"><div class="kpi ${conf?"r":"g"}"><span>${T("k_conf")}</span><b data-kpi="conf">${conf}</b></div></div>${state.msg==="badRes"?`<div class="msg" role="alert">${T("badRes")}</div>`:""}<div class="grid2">${cards}</div>`;
+}
+function regList(){
+  const q=state.q.trim().toLowerCase(),all=state.att.filter(a=>a.ev===state.ev),
+   hit=all.filter(a=>!q||a.ar.toLowerCase().includes(q)||a.en.toLowerCase().includes(q)),shown=hit.slice(0,10);
+  if(!hit.length)return `<p class="hint">${T("noRes")}</p>`;
+  return `<table class="stack"><thead><tr><th>${T("fullName")}</th><th>${T("catL")}</th><th>${T("badge")}</th><th></th></tr></thead><tbody>
+  ${shown.map(a=>`<tr ${a.id===state.newId?'style="background:var(--bl)"':""}><td><b>${esc(nm(a))}</b></td><td data-l="${T("catL")}"><span class="chip c-mid">${T("cats2")[a.cat]}</span></td>
+   <td data-l="${T("badge")}"><span class="chip ${a.badge==="prt"?"c-ok":a.badge==="gen"?"c-mid":"c-todo"}">${T("badges")[a.badge]}</span> ${a.badge==="none"?`<button class="btn o s" data-act="gen" data-id="${a.id}">${T("genB")}</button>`:a.badge==="gen"?`<button class="btn o s" data-act="prt" data-id="${a.id}">${T("prtB")}</button>`:""}</td>
+   <td>${a.in?`<button class="chip c-ok" style="border:0" data-act="chk" data-id="${a.id}" title="${T("undo")}">✓ ${T("presentChip")}</button>`:`<button class="btn s" data-act="chk" data-id="${a.id}">${T("checkin")}</button>`}</td></tr>`).join("")}</tbody></table>
+  ${hit.length>shown.length?`<p class="hint">${T("more")(hit.length-shown.length)}</p>`:""}`;
+}
+function vReg(){
+  const all=state.att.filter(a=>a.ev===state.ev),pres=all.filter(a=>a.in).length,cat=k=>all.filter(a=>a.cat===k).length;
+  return `<div class="card"><div class="bar">${eventSelect()}</div>
+  <div class="kpis" style="margin-bottom:12px"><div class="kpi"><span>${T("registered")}</span><b data-kpi="reg">${all.length}</b></div><div class="kpi g"><span>${T("present")}</span><b data-kpi="pres">${pres}</b></div><div class="kpi"><span>${T("rateL")}</span><b data-kpi="rate">${pct(all.length?pres/all.length*100:0)}</b></div></div>
+  <div class="bar">${Object.keys(T("cats2")).map(k=>`<span class="chip c-mid">${T("cats2")[k]} · ${cat(k)}</span>`).join("")}</div>
+  ${state.msg==="badName"?`<div class="msg" role="alert">${T("badName")}</div>`:""}
+  <div class="bar"><input id="regQ" type="search" placeholder="${T("search")}" value="${esc(state.q)}" style="flex:1;min-width:140px">
+   <input id="newName" maxlength="60" placeholder="${T("fullName")}" style="min-width:140px"><select id="newCat">${Object.keys(T("cats2")).map(k=>`<option value="${k}" ${k==="visitor"?"selected":""}>${T("cats2")[k]}</option>`).join("")}</select><button class="btn" data-act="regadd">${T("regB")}</button></div>
+  <div id="regList">${regList()}</div></div>`;
+}
+const TABS=[["quotes","t_quotes",vQuotes],["plan","t_plan",vPlan],["sup","t_sup",vSup],["profit","t_profit",vProfit],["stands","t_stands",vStands],["equip","t_equip",vEquip],["reg","t_reg",vReg]];
 function render(){
   const f=document.activeElement;if(f&&f!==document.body&&f.blur)f.blur();
   document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==="ar"?"rtl":"ltr";
@@ -229,11 +328,20 @@ function render(){
 }
 /* ---- events ---- */
 document.addEventListener("click",ev=>{
-  const b=ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;state.msg=false;
+  const b=ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;state.msg=false;if(a==='tab')state.newId=0;
   if(a==="tab")state.tab=b.dataset.k;
   else if(a==="filter")state.filter=b.dataset.k;
   else if(a==="del")state.quotes[state.ev].splice(+b.dataset.i,1);
   else if(a==="add"){const k=$("addSel").value;if(!k)return;state.quotes[state.ev].push([k,1])}
+  else if(a==="adv"){const st=STANDS.find(x=>x.id===b.dataset.s);if(state.stand[st.id]<5)state.stand[st.id]++}
+  else if(a==="undoS"){const st=STANDS.find(x=>x.id===b.dataset.s);if(state.stand[st.id]>0)state.stand[st.id]--}
+  else if(a==="res"){const k=b.dataset.k,e=evById($("rsE_"+k).value),q=Number($("rsQ_"+k).value);
+    if(!e||!Number.isInteger(q)||q<1||q>1000){state.msg="badRes"}else state.res.push({id:++state.rid,k,ev:e.id,q,f:e.from,t:e.to})}
+  else if(a==="rel")state.res=state.res.filter(r=>r.id!==+b.dataset.id);
+  else if(a==="gen"||a==="prt"){const x=state.att.find(y=>y.id===+b.dataset.id);x.badge=a==="gen"?"gen":"prt"}
+  else if(a==="chk"){const x=state.att.find(y=>y.id===+b.dataset.id);x.in=!x.in}
+  else if(a==="regadd"){const n=$("newName").value.trim();
+    if(!n||n.length>60)state.msg="badName";else{const id=state.att.reduce((m,y)=>Math.max(m,y.id),0)+1;state.att.unshift({id,ev:state.ev,ar:n,en:n,cat:$("newCat").value,badge:"none",in:false});state.newId=id;state.q=""}}
   else if(a==="doc")SUPPLIERS[b.dataset.s].docs[+b.dataset.j]="ok";
   else if(a==="pay")state.inv[+b.dataset.i].paid=true;
   else if(a==="cell"){
@@ -245,11 +353,12 @@ document.addEventListener("click",ev=>{
 });
 document.addEventListener("change",ev=>{
   const t=ev.target,a=t.dataset&&t.dataset.act;
-  if(a==="ev"){state.ev=t.value;state.msg=false}
-  else if(a==="qty"){const q=Number(t.value);state.msg=!(Number.isInteger(q)&&q>=1&&q<=100000);if(!state.msg)state.quotes[state.ev][+t.dataset.i][1]=q}
+  if(a==="ev"){state.ev=t.value;state.msg=false;state.newId=0}
+  else if(a==="qty"){const q=Number(t.value);state.msg=(Number.isInteger(q)&&q>=1&&q<=100000)?false:"badQty";if(!state.msg)state.quotes[state.ev][+t.dataset.i][1]=q}
   else return;
   render();
 });
+document.addEventListener("input",ev=>{if(ev.target.id==="regQ"){state.q=ev.target.value;$("regList").innerHTML=regList()}});
 $("langBtn").addEventListener("click",()=>{state.lang=state.lang==="ar"?"en":"ar";try{localStorage.setItem("ev-lang",state.lang)}catch(e){}render()});
 render();
 </script>
