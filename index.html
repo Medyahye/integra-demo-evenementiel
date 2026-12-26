@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Management Demo · منصة تنظيم الفعاليات</title>
+<style>
+:root{--b:#1a73e8;--bl:#e8f0fe;--g:#188038;--gl:#e6f4ea;--y:#e37400;--yl:#fef7e0;--r:#d93025;--rl:#fce8e6;--t:#202124;--t2:#5f6368;--l:#dadce0;--bg:#f8f9fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:14px/1.5 "Google Sans",Roboto,"Segoe UI",Tahoma,Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--l);padding:10px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:18px;font-weight:500;margin:0;flex:1;min-width:180px}
+header small{color:var(--t2);display:block;font-size:12px;font-weight:400}
+.pill{background:var(--yl);color:var(--y);border-radius:12px;padding:3px 10px;font-size:12px}
+button{font:inherit;cursor:pointer}
+.lang{border:1px solid var(--l);background:#fff;color:var(--b);border-radius:18px;padding:6px 16px}
+.lang:hover{background:var(--bl)}
+nav{background:#fff;border-bottom:1px solid var(--l);display:flex;overflow-x:auto;padding:0 12px}
+nav button{border:0;background:none;padding:13px 18px;color:var(--t2);border-bottom:3px solid transparent;white-space:nowrap}
+nav button.on{color:var(--b);border-bottom-color:var(--b);font-weight:500}
+main{max-width:1100px;margin:20px auto;padding:0 16px}
+.card{background:#fff;border:1px solid var(--l);border-radius:8px;padding:16px;margin-bottom:16px;overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--l);border-radius:8px;padding:12px 16px}
+.kpi span{color:var(--t2);font-size:12px;display:block}.kpi b{font-size:22px;font-weight:500}
+.kpi.r b{color:var(--r)}.kpi.g b{color:var(--g)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 10px;text-align:start;border-bottom:1px solid var(--l);white-space:nowrap}
+th{color:var(--t2);font-weight:500;font-size:12px}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:500;border-bottom:0}
+select,input{font:inherit;border:1px solid var(--l);border-radius:6px;padding:6px 8px;background:#fff;color:var(--t)}
+input[type=number]{width:80px}
+.btn{border:1px solid var(--b);background:var(--b);color:#fff;border-radius:6px;padding:6px 14px}
+.btn.o{background:#fff;color:var(--b)}.btn.s{padding:3px 10px;font-size:12px}
+.x{border:0;background:none;color:var(--t2);font-size:16px}.x:hover{color:var(--r)}
+.chip{display:inline-block;border-radius:10px;padding:2px 10px;font-size:12px}
+.c-paid,.c-ok{background:var(--gl);color:var(--g)}.c-pending,.c-mid{background:var(--yl);color:var(--y)}.c-overdue,.c-bad{background:var(--rl);color:var(--r)}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.filters button{border:1px solid var(--l);background:#fff;border-radius:16px;padding:4px 14px;color:var(--t2)}
+.filters button.on{background:var(--bl);color:var(--b);border-color:var(--bl)}
+.cell{width:100%;min-width:78px;border:1px dashed var(--l);background:#fff;border-radius:6px;padding:5px 4px;font-size:12px;color:var(--t2)}
+.cell.set{border:1px solid var(--b);background:var(--bl);color:var(--b)}
+.hint{color:var(--t2);font-size:12px;margin:0 0 10px}
+.meter{background:var(--l);border-radius:4px;height:8px;min-width:90px;position:relative}.meter i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:4px;background:var(--g)}
+.meter.neg i{background:var(--r)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px}
+footer{text-align:center;color:var(--t2);font-size:12px;padding:16px}
+
+.totals{margin-top:12px;border-top:1px solid var(--l);padding-top:8px;max-width:360px;margin-inline-start:auto}
+.totals div{display:flex;justify-content:space-between;gap:16px;padding:4px 0}.totals .gt{font-weight:500;font-size:16px;color:var(--b)}
+.msg{background:var(--rl);color:var(--r);border-radius:6px;padding:6px 12px;margin-bottom:10px;font-size:13px}
+@media(max-width:600px){header{padding:8px 12px}main{padding:0 8px}
+ .card:not(.sc){overflow-x:visible}
+ table.stack thead{display:none}
+ table.stack,table.stack tbody{display:block}
+ table.stack tr{display:block;border:1px solid var(--l);border-radius:8px;padding:6px 10px;margin-bottom:10px}
+ table.stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:5px 0;white-space:normal}
+ table.stack td[data-l]::before{content:attr(data-l);color:var(--t2);font-size:12px;flex:none}
+ table.stack td.n{text-align:start}
+ .totals{max-width:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1><span id="ttl"></span><small id="co"></small></h1>
+  <span class="pill" id="fict"></span>
+  <button class="lang" id="langBtn"></button>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<footer id="foot"></footer>
+<script>
+"use strict";
+const I18N={
+ ar:{title:"منصة تنظيم الفعاليات",co:"شركة نجد التجريبية للفعاليات (شركة وهمية)",fict:"بيانات وهمية لأغراض العرض",lang:"English",cur:"ر.س",
+  foot:"نموذج تجريبي من إنتغرا سوليوشنز · جميع الأسماء والأرقام وهمية",
+  t_quotes:"عروض الأسعار",t_plan:"جدول الفريق",t_sup:"الموردون والدفعات",t_profit:"ربحية الفعاليات",
+  event:"الفعالية",item:"البند",qty:"الكمية",unit:"سعر الوحدة",amount:"المبلغ",sub:"المجموع الفرعي",vat:"ضريبة القيمة المضافة 15٪",total:"الإجمالي",
+  add:"إضافة بند",addPh:"اختر بنداً…",remove:"حذف",
+  staff:"الموظف",role:"الدور",rate:"الأجر اليومي",need:"المطلوب",got:"المعيّن",missing:"ناقص",full:"مكتمل",hintPlan:"اضغط على الخلية لتعيين الموظف على فعالية في ذلك اليوم.",off:"—",
+  supplier:"المورد",due:"الاستحقاق",status:"الحالة",pay:"تسجيل الدفع",all:"الكل",paid:"مدفوعة",pending:"بانتظار الدفع",overdue:"متأخرة",
+  k_out:"المستحق",k_over:"المتأخر",k_paid:"المدفوع",
+  rev:"الإيرادات",scost:"تكلفة الموردين",tcost:"تكلفة الفريق",profit:"الربح",margin:"الهامش",k_rev:"إجمالي الإيرادات",k_profit:"إجمالي الربح",k_margin:"متوسط الهامش",
+  guests:"ضيف",badQty:"الكمية غير صالحة: أدخل عدداً صحيحاً من 1 إلى 100000.",exVat:"المبالغ بدون ضريبة القيمة المضافة.",reg:"سجل الموردين",cat:"التصنيف",docs:"المستندات",invoiced:"المفوتر",k_docs:"موردون بمستندات ناقصة",d_cr:"السجل التجاري",d_tax:"التسجيل الضريبي",d_ins:"التأمين",ok:"ساري",soon:"ينتهي قريباً",miss:"ناقص",hintReg:"اضغط على مستند ناقص لتسجيل استلامه.",cats:{cater:"ضيافة",av:"صوتيات وشاشات LED",stand:"مسارح ومعارض",venue:"قاعات",trans:"نقل",print:"مطبوعات",light:"إضاءة"},roles:{coord:"منسق",tech:"فني",host:"مضيف",sec:"أمن",drv:"سائق"}},
+ en:{title:"Event Management",co:"Najd Demo Events Co. (fictitious company)",fict:"Fictitious demo data",lang:"العربية",cur:"SAR",
+  foot:"Demo model by Integra Solutions · all names and figures are fictitious",
+  t_quotes:"Quotes",t_plan:"Team schedule",t_sup:"Suppliers & payments",t_profit:"Event profitability",
+  event:"Event",item:"Item",qty:"Qty",unit:"Unit price",amount:"Amount",sub:"Subtotal",vat:"VAT 15%",total:"Total",
+  add:"Add item",addPh:"Choose an item…",remove:"Remove",
+  staff:"Staff",role:"Role",rate:"Daily rate",need:"Needed",got:"Assigned",missing:"Missing",full:"Complete",hintPlan:"Click a cell to assign that person to an event on that day.",off:"—",
+  supplier:"Supplier",due:"Due",status:"Status",pay:"Mark paid",all:"All",paid:"Paid",pending:"Pending",overdue:"Overdue",
+  k_out:"Outstanding",k_over:"Overdue",k_paid:"Paid",
+  rev:"Revenue",scost:"Supplier costs",tcost:"Staff costs",profit:"Profit",margin:"Margin",k_rev:"Total revenue",k_profit:"Total profit",k_margin:"Average margin",
+  guests:"guests",badQty:"Invalid quantity: enter a whole number from 1 to 100000.",exVat:"Amounts exclude VAT.",reg:"Supplier register",cat:"Category",docs:"Documents",invoiced:"Invoiced",k_docs:"Suppliers with missing documents",d_cr:"Commercial reg.",d_tax:"Tax registration",d_ins:"Insurance",ok:"Valid",soon:"Expiring",miss:"Missing",hintReg:"Click a missing document to mark it received.",cats:{cater:"Catering",av:"Audio & LED screens",stand:"Stages & stands",venue:"Venues",trans:"Transport",print:"Printing",light:"Lighting"},roles:{coord:"Coordinator",tech:"Technician",host:"Host",sec:"Security",drv:"Driver"}}
+};
+/* ---- fictitious data ---- */
+const CATALOG={
+ venue:{ar:"إيجار القاعة (يوم)",en:"Venue hire (day)",p:25000},
+ cater:{ar:"الضيافة (للفرد)",en:"Catering (per guest)",p:180},
+ av:{ar:"الصوتيات والإضاءة (يوم)",en:"Audio-visual (day)",p:18000},
+ stage:{ar:"المسرح والديكور",en:"Stage & decoration",p:30000},
+ sec:{ar:"حراس أمن (فرد/يوم)",en:"Security (person/day)",p:600},
+ host:{ar:"مضيفون (فرد/يوم)",en:"Hosts (person/day)",p:500},
+ trans:{ar:"نقل الضيوف (مركبة)",en:"Guest transport (vehicle)",p:1200},
+ print:{ar:"المطبوعات واللافتات",en:"Printing & signage",p:9000},
+ led:{ar:"شاشات LED (يوم)",en:"LED screens (day)",p:14000},
+ light:{ar:"حزمة الإضاءة (يوم)",en:"Lighting package (day)",p:9000},
+ stand:{ar:"جناح معرض (وحدة)",en:"Exhibition stand (unit)",p:22000},
+ regp:{ar:"منصة التسجيل ومكتب الاستقبال",en:"Registration platform & desk",p:15000}
+};
+const EVENTS=[
+ {id:"e1",ar:"مؤتمر الابتكار – الرياض",en:"Innovation Conference – Riyadh",guests:400,from:2,to:3,need:3,color:"#1a73e8"},
+ {id:"e2",ar:"حفل تخريج – جدة",en:"Graduation Ceremony – Jeddah",guests:250,from:4,to:4,need:2,color:"#188038"},
+ {id:"e3",ar:"معرض تجاري – الدمام",en:"Trade Exhibition – Dammam",guests:150,from:0,to:1,need:2,color:"#e37400"},
+ {id:"e4",ar:"مهرجان العائلة – أبها",en:"Family Festival – Abha",guests:600,from:5,to:6,need:3,color:"#a142f4"}
+];
+const STAFF=[
+ {id:1,ar:"فيصل",en:"Faisal",role:"coord",rate:700},{id:2,ar:"نورة",en:"Noura",role:"coord",rate:700},
+ {id:3,ar:"خالد",en:"Khalid",role:"tech",rate:550},{id:4,ar:"ريم",en:"Reem",role:"host",rate:400},
+ {id:5,ar:"سعد",en:"Saad",role:"sec",rate:450},{id:6,ar:"هدى",en:"Huda",role:"host",rate:400},
+ {id:7,ar:"عمر",en:"Omar",role:"drv",rate:350},{id:8,ar:"ليلى",en:"Layla",role:"tech",rate:550}
+];
+const SUPPLIERS={
+ s1:{ar:"الورد للتموين",en:"Al Ward Catering",c:"cater",docs:["ok","ok","ok"]},s2:{ar:"سكاي لاين للصوتيات والشاشات",en:"Skyline Audio & LED",c:"av",docs:["ok","soon","ok"]},
+ s3:{ar:"ورش المسرح والأجنحة",en:"Stage & Stand Works",c:"stand",docs:["ok","ok","miss"]},s4:{ar:"واحة الصحراء للقاعات",en:"Desert Oasis Venues",c:"venue",docs:["ok","ok","ok"]},
+ s5:{ar:"السريع للنقل",en:"Swift Transport",c:"trans",docs:["soon","ok","miss"]},s6:{ar:"برايت للطباعة",en:"Bright Print",c:"print",docs:["ok","ok","ok"]},
+ s7:{ar:"لومن للإضاءة",en:"Lumen Lighting",c:"light",docs:["ok","miss","ok"]}
+};
+const state={
+ lang:"ar",tab:"quotes",ev:"e1",filter:"all",
+ quotes:{
+  e1:[["venue",2],["cater",400],["av",2],["stage",1],["sec",20],["host",24],["trans",8]],
+  e2:[["venue",1],["cater",250],["av",1],["stage",1],["host",8],["trans",5]],
+  e3:[["venue",2],["cater",150],["av",2],["stage",1],["print",1]],
+  e4:[["venue",2],["cater",600],["av",2],["stage",1],["sec",12],["host",12],["trans",10],["print",1]]
+ },
+ plan:{ /* staffId -> {day:eventId} */
+  1:{2:"e1",3:"e1",4:"e2"},2:{0:"e3",1:"e3",5:"e4",6:"e4"},3:{2:"e1",3:"e1",4:"e2"},4:{2:"e1",3:"e1",5:"e4"},
+  5:{2:"e1",5:"e4",6:"e4"},6:{0:"e3",4:"e2"},7:{0:"e3",1:"e3",6:"e4"},8:{1:"e3",3:"e1"}
+ },
+ inv:[ /* supplier, event, amount, due offset (days from today), paid */
+  {s:"s4",e:"e1",a:38000,d:-9,paid:false},{s:"s1",e:"e1",a:52000,d:3,paid:false},{s:"s2",e:"e1",a:24000,d:-2,paid:false},
+  {s:"s3",e:"e1",a:21000,d:-20,paid:true},{s:"s5",e:"e1",a:6500,d:6,paid:false},{s:"s7",e:"e1",a:9000,d:8,paid:false},
+  {s:"s4",e:"e2",a:30000,d:10,paid:false},{s:"s1",e:"e2",a:44000,d:12,paid:false},{s:"s2",e:"e2",a:12500,d:-5,paid:false},
+  {s:"s4",e:"e3",a:55000,d:-14,paid:true},{s:"s1",e:"e3",a:42000,d:-1,paid:false},{s:"s3",e:"e3",a:36000,d:-12,paid:true},{s:"s6",e:"e3",a:8000,d:4,paid:false},
+  {s:"s4",e:"e4",a:60000,d:15,paid:false},{s:"s1",e:"e4",a:95000,d:20,paid:false},{s:"s5",e:"e4",a:15000,d:18,paid:false},{s:"s3",e:"e4",a:30000,d:-3,paid:false}
+ ]
+};
+try{const l=localStorage.getItem("ev-lang");if(l==="en"||l==="ar")state.lang=l}catch(e){}
+/* ---- helpers ---- */
+const $=id=>document.getElementById(id);
+const T=k=>I18N[state.lang][k];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const loc=()=>state.lang==="ar"?"ar-SA-u-ca-gregory-nu-latn":"en-GB";
+const money=n=>new Intl.NumberFormat(loc(),{maximumFractionDigits:0}).format(Math.round(n))+" "+T("cur");
+const pct=n=>new Intl.NumberFormat(loc(),{maximumFractionDigits:0}).format(Math.round(n))+(state.lang==="ar"?"٪":"%");
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const addDays=n=>{const d=today();d.setDate(d.getDate()+n);return d};
+const dstr=(d,o)=>new Intl.DateTimeFormat(loc(),o||{day:"numeric",month:"short"}).format(d);
+const nm=o=>o[state.lang];
+const evById=id=>EVENTS.find(e=>e.id===id);
+const quoteSub=id=>state.quotes[id].reduce((s,[k,q])=>s+CATALOG[k].p*q,0);
+const supCost=id=>state.inv.filter(i=>i.e===id).reduce((s,i)=>s+i.a,0);
+const staffCost=id=>{let s=0;for(const p of STAFF)for(const d in state.plan[p.id]||{})if(state.plan[p.id][d]===id)s+=p.rate;return s};
+const invStatus=i=>i.paid?"paid":(i.d<0?"overdue":"pending");
+/* ---- views ---- */
+function eventSelect(){return `<select data-act="ev">${EVENTS.map(e=>`<option value="${e.id}" ${e.id===state.ev?"selected":""}>${esc(nm(e))}</option>`).join("")}</select>`}
+function vQuotes(){
+  const e=evById(state.ev),rows=state.quotes[e.id],sub=quoteSub(e.id),vat=sub*.15;
+  const used=new Set(rows.map(r=>r[0]));
+  const free=Object.keys(CATALOG).filter(k=>!used.has(k));
+  return `<div class="card"><div class="bar">${eventSelect()}<span class="chip c-mid">${e.guests} ${T("guests")}</span></div>
+  ${state.msg?`<div class="msg" role="alert">${T("badQty")}</div>`:""}
+  <table class="stack"><thead><tr><th>${T("item")}</th><th class="n">${T("qty")}</th><th class="n">${T("unit")}</th><th class="n">${T("amount")}</th><th></th></tr></thead><tbody>
+  ${rows.map(([k,q],i)=>`<tr><td><b>${esc(nm(CATALOG[k]))}</b></td><td class="n" data-l="${T("qty")}"><input type="number" min="1" step="1" value="${q}" data-act="qty" data-i="${i}"></td>
+   <td class="n" data-l="${T("unit")}">${money(CATALOG[k].p)}</td><td class="n" data-l="${T("amount")}">${money(CATALOG[k].p*q)}</td><td><button class="x" title="${T("remove")}" aria-label="${T("remove")}" data-act="del" data-i="${i}">✕</button></td></tr>`).join("")}
+  </tbody></table>
+  <div class="totals"><div><span>${T("sub")}</span><span>${money(sub)}</span></div><div><span>${T("vat")}</span><span>${money(vat)}</span></div><div class="gt"><span>${T("total")}</span><span>${money(sub+vat)}</span></div></div>
+  ${free.length?`<div class="bar" style="margin-top:12px"><select id="addSel"><option value="">${T("addPh")}</option>${free.map(k=>`<option value="${k}">${esc(nm(CATALOG[k]))}</option>`).join("")}</select><button class="btn o" data-act="add">+ ${T("add")}</button></div>`:""}</div>`;
+}
+function vPlan(){
+  const days=[...Array(7).keys()];
+  const head=days.map(d=>`<th>${dstr(addDays(d),{weekday:"short",day:"numeric"})}</th>`).join("");
+  const rows=STAFF.map(p=>`<tr><td><b>${esc(nm(p))}</b><div style="font-size:12px;color:var(--t2)">${T("roles")[p.role]} · ${money(p.rate)}</div></td>
+   ${days.map(d=>{const v=(state.plan[p.id]||{})[d],e=v&&evById(v);return `<td><button class="cell ${e?"set":""}" data-act="cell" data-p="${p.id}" data-d="${d}" ${e?`style="border-color:${e.color};background:${e.color}1a;color:${e.color}"`:""}>${e?esc(nm(e).split(" – ")[1]||nm(e)):T("off")}</button></td>`}).join("")}</tr>`).join("");
+  const cover=EVENTS.map(e=>{
+    const cells=days.map(d=>{
+      if(d<e.from||d>e.to)return `<td></td>`;
+      const got=STAFF.filter(p=>(state.plan[p.id]||{})[d]===e.id).length,miss=e.need-got;
+      return `<td><span class="chip ${miss>0?"c-bad":"c-ok"}">${got}/${e.need} ${miss>0?T("missing")+" "+miss:"✓"}</span></td>`}).join("");
+    return `<tr><td><span class="dot" style="background:${e.color}"></span>${esc(nm(e))}</td>${cells}</tr>`}).join("");
+  return `<div class="card sc"><p class="hint">${T("hintPlan")}</p><table><thead><tr><th>${T("staff")}</th>${head}</tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="card sc"><table><thead><tr><th>${T("event")}</th>${head}</tr></thead><tbody>${cover}</tbody></table></div>`;
+}
+function vSup(){
+  const f=state.filter,list=state.inv.filter(i=>f==="all"||invStatus(i)===f).sort((a,b)=>a.d-b.d);
+  const sum=st=>state.inv.filter(i=>invStatus(i)===st).reduce((s,i)=>s+i.a,0);
+  const chips=["all","overdue","pending","paid"].map(k=>`<button class="${f===k?"on":""}" data-act="filter" data-k="${k}">${T(k)}</button>`).join("");
+  const ids=Object.keys(SUPPLIERS),incomplete=ids.filter(k=>SUPPLIERS[k].docs.includes("miss")).length;
+  const dn=["d_cr","d_tax","d_ins"];
+  const reg=`<div class="card"><div class="bar"><b>${T("reg")}</b><span class="hint" style="margin:0">${T("hintReg")}</span></div><table class="stack"><thead><tr><th>${T("supplier")}</th><th>${T("cat")}</th><th>${T("docs")}</th><th class="n">${T("invoiced")}</th><th class="n">${T("k_out")}</th></tr></thead><tbody>
+  ${ids.map(k=>{const S=SUPPLIERS[k],mine=state.inv.filter(i=>i.s===k);return `<tr><td><b>${esc(nm(S))}</b></td><td data-l="${T("cat")}">${T("cats")[S.c]}</td><td style="flex-wrap:wrap;justify-content:flex-start">${S.docs.map((d,j)=>`<button class="chip c-${d==="ok"?"ok":d==="soon"?"mid":"bad"}" style="border:0" data-act="doc" data-s="${k}" data-j="${j}" ${d==="miss"?"":"disabled"}>${T(dn[j])} · ${T(d)}</button>`).join(" ")}</td>
+   <td class="n" data-l="${T("invoiced")}">${money(mine.reduce((a,i)=>a+i.a,0))}</td><td class="n" data-l="${T("k_out")}">${money(mine.filter(i=>!i.paid).reduce((a,i)=>a+i.a,0))}</td></tr>`}).join("")}</tbody></table></div>`;
+  return `<div class="kpis"><div class="kpi"><span>${T("k_out")}</span><b>${money(sum("pending")+sum("overdue"))}</b></div>
+   <div class="kpi r"><span>${T("k_over")}</span><b>${money(sum("overdue"))}</b></div><div class="kpi g"><span>${T("k_paid")}</span><b>${money(sum("paid"))}</b></div><div class="kpi ${incomplete?"r":"g"}"><span>${T("k_docs")}</span><b>${incomplete}/${ids.length}</b></div></div>
+  <div class="card"><div class="bar filters">${chips}</div><p class="hint">${T("exVat")}</p><table class="stack"><thead><tr><th>${T("supplier")}</th><th>${T("event")}</th><th>${T("due")}</th><th class="n">${T("amount")}</th><th>${T("status")}</th><th></th></tr></thead><tbody>
+  ${list.map(i=>{const st=invStatus(i),idx=state.inv.indexOf(i);return `<tr><td><b>${esc(nm(SUPPLIERS[i.s]))}</b></td><td data-l="${T("event")}">${esc(nm(evById(i.e)))}</td><td data-l="${T("due")}">${dstr(addDays(i.d),{day:"numeric",month:"short",year:"numeric"})}</td>
+   <td class="n" data-l="${T("amount")}">${money(i.a)}</td><td data-l="${T("status")}"><span class="chip c-${st}">${T(st)}</span></td><td>${i.paid?"":`<button class="btn s" data-act="pay" data-i="${idx}">${T("pay")}</button>`}</td></tr>`}).join("")}</tbody></table></div>${reg}`;
+}
+function vProfit(){
+  const rows=EVENTS.map(e=>{const rev=quoteSub(e.id),sc=supCost(e.id),tc=staffCost(e.id),pr=rev-sc-tc;return{e,rev,sc,tc,pr,m:rev?pr/rev*100:0}});
+  const R=rows.reduce((s,r)=>s+r.rev,0),P=rows.reduce((s,r)=>s+r.pr,0),mx=Math.max(...rows.map(r=>Math.abs(r.pr)),1);
+  return `<div class="kpis"><div class="kpi"><span>${T("k_rev")}</span><b>${money(R)}</b></div><div class="kpi g"><span>${T("k_profit")}</span><b>${money(P)}</b></div><div class="kpi"><span>${T("k_margin")}</span><b>${pct(R?P/R*100:0)}</b></div></div>
+  <div class="card"><table class="stack"><thead><tr><th>${T("event")}</th><th class="n">${T("rev")}</th><th class="n">${T("scost")}</th><th class="n">${T("tcost")}</th><th class="n">${T("profit")}</th><th></th><th>${T("margin")}</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td><span class="dot" style="background:${r.e.color}"></span>${esc(nm(r.e))}</td><td class="n" data-l="${T("rev")}">${money(r.rev)}</td><td class="n" data-l="${T("scost")}">${money(r.sc)}</td><td class="n" data-l="${T("tcost")}">${money(r.tc)}</td><td class="n" data-l="${T("profit")}"><b>${money(r.pr)}</b></td>
+   <td><div class="meter ${r.pr<0?"neg":""}"><i style="width:${Math.abs(r.pr)/mx*100}%"></i></div></td>
+   <td data-l="${T("margin")}"><span class="chip ${r.m>=20?"c-ok":r.m>=10?"c-mid":"c-bad"}">${pct(r.m)}</span></td></tr>`).join("")}</tbody></table></div>`;
+}
+const TABS=[["quotes","t_quotes",vQuotes],["plan","t_plan",vPlan],["sup","t_sup",vSup],["profit","t_profit",vProfit]];
+function render(){
+  const f=document.activeElement;if(f&&f!==document.body&&f.blur)f.blur();
+  document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==="ar"?"rtl":"ltr";
+  document.title=T("title");
+  $("ttl").textContent=T("title");$("co").textContent=T("co");$("fict").textContent=T("fict");$("langBtn").textContent=T("lang");$("foot").textContent=T("foot");
+  $("nav").innerHTML=TABS.map(([k,l])=>`<button class="${state.tab===k?"on":""}" data-act="tab" data-k="${k}">${T(l)}</button>`).join("");
+  $("app").innerHTML=TABS.find(t=>t[0]===state.tab)[2]();
+}
+/* ---- events ---- */
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;state.msg=false;
+  if(a==="tab")state.tab=b.dataset.k;
+  else if(a==="filter")state.filter=b.dataset.k;
+  else if(a==="del")state.quotes[state.ev].splice(+b.dataset.i,1);
+  else if(a==="add"){const k=$("addSel").value;if(!k)return;state.quotes[state.ev].push([k,1])}
+  else if(a==="doc")SUPPLIERS[b.dataset.s].docs[+b.dataset.j]="ok";
+  else if(a==="pay")state.inv[+b.dataset.i].paid=true;
+  else if(a==="cell"){
+    const p=+b.dataset.p,d=+b.dataset.d,opts=[""].concat(EVENTS.filter(e=>d>=e.from&&d<=e.to).map(e=>e.id));
+    const cur=(state.plan[p]||{})[d]||"";const nx=opts[(opts.indexOf(cur)+1)%opts.length];
+    state.plan[p]=state.plan[p]||{};if(nx)state.plan[p][d]=nx;else delete state.plan[p][d];
+  }else return;
+  render();
+});
+document.addEventListener("change",ev=>{
+  const t=ev.target,a=t.dataset&&t.dataset.act;
+  if(a==="ev"){state.ev=t.value;state.msg=false}
+  else if(a==="qty"){const q=Number(t.value);state.msg=!(Number.isInteger(q)&&q>=1&&q<=100000);if(!state.msg)state.quotes[state.ev][+t.dataset.i][1]=q}
+  else return;
+  render();
+});
+$("langBtn").addEventListener("click",()=>{state.lang=state.lang==="ar"?"en":"ar";try{localStorage.setItem("ev-lang",state.lang)}catch(e){}render()});
+render();
+</script>
+</body>
+</html>
